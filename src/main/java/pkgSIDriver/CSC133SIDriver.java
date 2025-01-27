@@ -116,7 +116,7 @@ public class CSC133SIDriver {
         glLinkProgram(shader_program);
         glUseProgram(shader_program);
         vpMatLocation = glGetUniformLocation(shader_program, "viewProjMatrix");
-        return;
+        //there was a return here not sure why when it is a void method
     } // void initOpenGL()
     void renderObjects() {
         while (!glfwWindowShouldClose(window)) {
