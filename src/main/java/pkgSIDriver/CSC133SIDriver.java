@@ -22,7 +22,7 @@ public class CSC133SIDriver {
     GLFWFramebufferSizeCallback fbCallback;
     long window;
     static int WIN_WIDTH = 1800, WIN_HEIGHT = 1200;
-    int WIN_POS_X = 30, WIN_POX_Y = 90;
+    int WIN_POS_X = 30, WIN_POS_Y = 90;
     private static final int OGL_MATRIX_SIZE = 16;
     // call glCreateProgram() here - we have no gl-context here
     int shader_program;
