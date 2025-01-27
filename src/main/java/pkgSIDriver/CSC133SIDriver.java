@@ -75,7 +75,7 @@ public class CSC133SIDriver {
                     }
                 });
         GLFWVidMode vidmode = glfwGetVideoMode(glfwGetPrimaryMonitor());
-        glfwSetWindowPos(window, WIN_POS_X, WIN_POX_Y);
+        glfwSetWindowPos(window, WIN_POS_X, WIN_POS_Y);
         glfwMakeContextCurrent(window);
         int VSYNC_INTERVAL = 1;
         glfwSwapInterval(VSYNC_INTERVAL);
