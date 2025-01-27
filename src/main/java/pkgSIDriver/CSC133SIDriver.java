@@ -21,7 +21,7 @@ public class CSC133SIDriver {
     GLFWKeyCallback keyCallback;
     GLFWFramebufferSizeCallback fbCallback;
     long window;
-    static int WIN_WIDTH = 1800, WIN_HEIGHT = 1200;
+    static int WIN_WIDTH = 900, WIN_HEIGHT = 600;
     int WIN_POS_X = 30, WIN_POS_Y = 90;
     private static final int OGL_MATRIX_SIZE = 16;
     // call glCreateProgram() here - we have no gl-context here
