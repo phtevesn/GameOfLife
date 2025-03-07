@@ -21,7 +21,7 @@ public class SIWindowManager {
             }
         };
     private static SIWindowManager my_window;
-    private static long glfwWindow;
+    private static long glfwWindow = -1;
     private static int win_height;
     private static int win_width;
 
@@ -38,6 +38,8 @@ public class SIWindowManager {
         win_height = height;
         if (glfwWindow < 0){
             my_window = new SIWindowManager();
+        } else{
+            resizeWindow.invoke(glfwWindow, width, height);
         }
     }
 
@@ -66,5 +68,38 @@ public class SIWindowManager {
     public void enableResizeWindowCallback() {
         glfwSetFramebufferSizeCallback(glfwWindow, resizeWindow);
     }  //  public void enableResizeWindowCallback(...)
+
+
+    //for these i probably have to check if a window address is there or not
+    public void updateContextToThis(){
+        glfwMakeContextCurrent(glfwWindow);
+    }
+
+    public void destroyGlfwWindow() {
+        glfwDestroyWindow(glfwWindow);
+        glfwWindow = -1;
+    }
+    public boolean isGlfwWindowClosed(){
+        return glfwWindowShouldClose(glfwWindow);
+    }
+    public boolean swapBuffers(){
+        if (glfwWindow < 0){
+            return false;
+        }
+        glfwSwapBuffers(glfwWindow);
+        return true;
+    }
+    private static void initGlfwWindow(){
+
+    }
+    public int[] getWindowSize(){
+        int[] size = new int[2];
+        size[0] = win_width;
+        size[1] = win_height;
+        return size;
+    }
+
+
+
 
 }

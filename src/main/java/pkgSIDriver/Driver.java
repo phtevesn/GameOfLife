@@ -32,13 +32,13 @@ public class Driver {
         new Driver().render(myWM);
     } // public static void main(String[] args)
 
-    void render(SlWindowManager myWindowManager) {
+    void render(SIWindowManager myWindowManager) {
         myWindowManager.updateContextToThis();
         renderLoop(myWindowManager);
         myWindowManager.destroyGlfwWindow();
     } // void render()
 
-    void renderLoop(SlWindowManager myWindowManager) {
+    void renderLoop(SIWindowManager myWindowManager) {
         glfwPollEvents();
         initOpenGL();
         renderObjects(myWindowManager);
@@ -77,7 +77,7 @@ public class Driver {
         return;
     } // void initOpenGL()
 
-    void renderObjects(SlWindowManager myWM) {
+    void renderObjects(SIWindowManager myWM) {
         while (!myWM.isGlfwWindowClosed()) {
             glfwPollEvents();
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
