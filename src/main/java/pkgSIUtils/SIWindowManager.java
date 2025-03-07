@@ -13,7 +13,103 @@ import static org.lwjgl.opengl.GL20.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class SIWindowManager {
-    private SIWindowManager(){
+    private static GLFWFramebufferSizeCallback resizeWindow =
+            new GLFWFramebufferSizeCallback(){
+                @Override
+                public void invoke(long window, int width, int height){
+                    glViewport(0,0,width, height);
+                }
+            };
+    private static SIWindowManager my_window;
+    private static long glfwWindow;
+    private static int win_height;
+    private static int win_width;
 
+    private SIWindowManager(){
+        initGlfwWindow();
     }
+
+    //before calling this function i need to set the height and width
+    private static void initGlfwWindow(){
+        GLFWErrorCallback errorCallback;
+        GLFWKeyCallback keyCallback;
+        //GLFWFramebufferSizeCallback fbCallback;
+        glfwSetErrorCallback(errorCallback =
+                GLFWErrorCallback.createPrint(System.err));
+        if (!glfwInit())
+            throw new IllegalStateException("Unable to initialize GLFW");
+        glfwDefaultWindowHints();
+        glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
+        glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
+        glfwWindowHint(GLFW_SAMPLES, 8);
+        glfwWindow = glfwCreateWindow(win_width, win_height, "CSC 133", NULL, NULL);
+        if (glfwWindow == NULL)
+            throw new RuntimeException("Failed to create the GLFW window");
+        glfwSetKeyCallback(glfwWindow, keyCallback = new GLFWKeyCallback() {
+            @Override
+            public void invoke(long window, int key, int scancode, int action, int
+                    mods) {
+                if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE)
+                    glfwSetWindowShouldClose(window, true);
+            }
+        });
+        glfwSetFramebufferSizeCallback(glfwWindow, resizeWindow = new
+                GLFWFramebufferSizeCallback() {
+                    @Override
+                    public void invoke(long window, int w, int h) {
+                        if (w > 0 && h > 0) {
+                            win_width = w;
+                            win_height = h;
+                        }
+                    }
+                });
+        GLFWVidMode vidmode = glfwGetVideoMode(glfwGetPrimaryMonitor());
+        //glfwSetWindowPos(glfwWindow, WIN_POS_X, WIN_POS_Y);
+        glfwMakeContextCurrent(glfwWindow);
+        int VSYNC_INTERVAL = 1;
+        glfwSwapInterval(VSYNC_INTERVAL);
+        glfwShowWindow(glfwWindow);
+    } // private void initGLFWindow()
+
+    public void enableResizeWindowCallback() {
+        glfwSetFramebufferSizeCallback(glfwWindow, resizeWindow);
+    } // public void enableResizeWindowCallback(...)
+
+
+
+    public static SIWindowManager get(){
+        if (glfwWindow < 0){
+            int width = 600;
+            int height = 900;
+            setWinWidth(width, height);
+            my_window = new SIWindowManager();
+        }
+        return my_window;
+    }
+    public static SIWindowManager get(int width, int height){
+        setWinWidth(width, height);
+        if (glfwWindow < 0){
+            my_window = new SIWindowManager();
+        } else {
+            //resize window
+            glfwSetWindowSize(glfwWindow, width, height);
+        }
+        return my_window;
+    }
+    public static SIWindowManager get(int width, int height, int orgX, int orgY) {
+        get(width, height);
+        setWindowPosition(orgX, orgY);
+        return my_window;
+    }  //  public SlWindowManager get(...)
+    protected static void setWinWidth(int width, int height){
+        win_width = width;
+        win_height = height;
+    }
+
+    public static void setWindowPosition(int orgX, int orgY) {
+        if (glfwWindow > 0) {
+            glfwSetWindowPos(glfwWindow, orgX, orgY);
+        }  //  if (glfwWindow > 0)
+    }  //  public void setWindowPosition(...)
+
 }
