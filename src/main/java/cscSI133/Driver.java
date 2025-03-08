@@ -18,7 +18,7 @@ import static org.lwjgl.system.MemoryUtil.*;
 public class Driver {
 
     //long window;
-    static int WIN_WIDTH = 1800, WIN_HEIGHT = 1200, WIN_POS_X = 30, WIN_POX_Y = 90;
+    static int WIN_WIDTH = 900, WIN_HEIGHT = 600, WIN_POS_X = 30, WIN_POX_Y = 90;
     private static final int OGL_MATRIX_SIZE = 16;
     // call glCreateProgram() here - we have no gl-context here
     int shader_program;

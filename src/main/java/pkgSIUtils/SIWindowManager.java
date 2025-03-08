@@ -21,7 +21,7 @@ public class SIWindowManager {
                 }
             };
     private static SIWindowManager my_window;
-    private static long glfwWindow;
+    private static long glfwWindow = -1;
     private static int win_height;
     private static int win_width;
 
@@ -53,18 +53,10 @@ public class SIWindowManager {
                     glfwSetWindowShouldClose(window, true);
             }
         });
-        glfwSetFramebufferSizeCallback(glfwWindow, resizeWindow = new
-                GLFWFramebufferSizeCallback() {
-                    @Override
-                    public void invoke(long window, int w, int h) {
-                        if (w > 0 && h > 0) {
-                            win_width = w;
-                            win_height = h;
-                        }
-                    }
-                });
+
+        glfwSetFramebufferSizeCallback(glfwWindow, resizeWindow);
         GLFWVidMode vidmode = glfwGetVideoMode(glfwGetPrimaryMonitor());
-        //glfwSetWindowPos(glfwWindow, WIN_POS_X, WIN_POS_Y);
+        //glfwSetWindowPos(glfwWindow, 0, 0);
         glfwMakeContextCurrent(glfwWindow);
         int VSYNC_INTERVAL = 1;
         glfwSwapInterval(VSYNC_INTERVAL);
@@ -75,12 +67,40 @@ public class SIWindowManager {
         glfwSetFramebufferSizeCallback(glfwWindow, resizeWindow);
     } // public void enableResizeWindowCallback(...)
 
-
-
+    public void updateContextToThis(){
+        if (glfwWindow > 0) {
+            glfwMakeContextCurrent(glfwWindow);
+        }
+    }
+    public void destroyGlfwWindow(){
+        if (glfwWindow > 0) {
+            glfwDestroyWindow(glfwWindow);
+        }
+        glfwWindow = -1;
+    }
+    public boolean isGlfwWindowClosed(){
+        if (glfwWindow > 0){
+            return glfwWindowShouldClose(glfwWindow);
+        }
+        return false;
+    }
+    public void swapBuffers(){
+        if (glfwWindow > 0) {
+            glfwSwapBuffers(glfwWindow);
+        }
+    }
+    public int[] getWindowSize(){
+        int[] size = {0,0};
+        if (glfwWindow > 0){
+            size[0] = win_width;
+            size[1] = win_height;
+        }
+        return size;
+    }
     public static SIWindowManager get(){
         if (glfwWindow < 0){
-            int width = 600;
-            int height = 900;
+            int width = 900;
+            int height = 600;
             setWinWidth(width, height);
             my_window = new SIWindowManager();
         }
@@ -97,7 +117,7 @@ public class SIWindowManager {
         return my_window;
     }
     public static SIWindowManager get(int width, int height, int orgX, int orgY) {
-        get(width, height);
+        my_window = get(width, height);
         setWindowPosition(orgX, orgY);
         return my_window;
     }  //  public SlWindowManager get(...)
