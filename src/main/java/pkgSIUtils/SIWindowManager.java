@@ -17,6 +17,8 @@ public class SIWindowManager {
             new GLFWFramebufferSizeCallback(){
                 @Override
                 public void invoke(long window, int width, int height){
+                    win_width  = width;
+                    win_height = height;
                     glViewport(0,0,width, height);
                 }
             };
@@ -42,7 +44,9 @@ public class SIWindowManager {
         glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
         glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
         glfwWindowHint(GLFW_SAMPLES, 8);
+
         glfwWindow = glfwCreateWindow(win_width, win_height, "CSC 133", NULL, NULL);
+
         if (glfwWindow == NULL)
             throw new RuntimeException("Failed to create the GLFW window");
         glfwSetKeyCallback(glfwWindow, keyCallback = new GLFWKeyCallback() {
@@ -110,7 +114,7 @@ public class SIWindowManager {
         setWinWidth(width, height);
         if (glfwWindow < 0){
             my_window = new SIWindowManager();
-        } else {
+        } else if (win_width != width || win_height != height) {
             //resize window
             glfwSetWindowSize(glfwWindow, width, height);
         }
