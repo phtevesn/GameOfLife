@@ -14,7 +14,7 @@ import static org.lwjgl.opengl.GL20.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class SIRenderer {
-    private SIWindowManager myVM;
+    private SIWindowManager myWM;
     private Matrix4f viewProjMatrix;
     private FloatBuffer myFloatBuffer;
     private int OFFSET;
@@ -25,19 +25,19 @@ public class SIRenderer {
     private static final int OGL_MATRIX_SIZE = 16;
     private int vpMatLocation;
     private int renderColorLocation;
-    private int[] winWidthHeight
+    private int[] winWidthHeight;
 
 
     private int shader_program;
 
 
     public SIRenderer(final SIWindowManager myWM) {
-        Matrix4f viewProjMatrix = new Matrix4f();
-        FloatBuffer myFloatBuffer = BufferUtils.createFloatBuffer(OGL_MATRIX_SIZE);
-        this.myVM = myWM;
+        viewProjMatrix = new Matrix4f();
+        myFloatBuffer = BufferUtils.createFloatBuffer(OGL_MATRIX_SIZE);
+        this.myWM = myWM;
         vpMatLocation = 0;
         renderColorLocation = 0;
-        winWidthHeight = myVM.getWindowSize();
+        winWidthHeight = myWM.getWindowSize();
     }
 
     public void render(final int offset, final int padding,
@@ -47,6 +47,9 @@ public class SIRenderer {
         SIZE = size;
         NUM_ROWS = rows;
         NUM_COLS = cols;
+        myWM.updateContextToThis();
+        renderLoop();
+        myWM.destroyGlfwWindow();
     }
 
     private void renderLoop(){
@@ -54,7 +57,7 @@ public class SIRenderer {
         initOpenGL();
         renderObjects();
         /* Process window messages in the main thread */
-        while (!myVM.isGlfwWindowClosed()) {
+        while (!myWM.isGlfwWindowClosed()) {
             glfwWaitEvents();
         }
     }
@@ -87,7 +90,33 @@ public class SIRenderer {
         vpMatLocation = glGetUniformLocation(shader_program, "viewProjMatrix");
     }
     private void renderObjects(){
+        while (!myWM.isGlfwWindowClosed()) {
+            glfwPollEvents();
+            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            int vbo = glGenBuffers();
+            int ibo = glGenBuffers();
+            float[] vertices = {-20f, -20f, 20f, -20f, 20f, 20f, -20f, 20f};
+            int[] indices = {0, 1, 2, 0, 2, 3};
+            glBindBuffer(GL_ARRAY_BUFFER, vbo);
+            glBufferData(GL_ARRAY_BUFFER, (FloatBuffer) BufferUtils.
+                    createFloatBuffer(vertices.length).
+                    put(vertices).flip(), GL_STATIC_DRAW);
+            glEnableClientState(GL_VERTEX_ARRAY);
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
+            glBufferData(GL_ELEMENT_ARRAY_BUFFER, (IntBuffer) BufferUtils.
+                    createIntBuffer(indices.length).
+                    put(indices).flip(), GL_STATIC_DRAW);
+            glVertexPointer(2, GL_FLOAT, 0, 0L);
+            viewProjMatrix.setOrtho(-100, 100, -100, 100, 0, 10);
+            glUniformMatrix4fv(vpMatLocation, false,
+                    viewProjMatrix.get(myFloatBuffer));
+            glUniform3f(renderColorLocation, 1.0f, 0.498f, 0.153f);
+            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+            final int VTD = 6; // need to process 6 Vertices To Draw 2 triangles
+            glDrawElements(GL_TRIANGLES, VTD, GL_UNSIGNED_INT, 0L);
+            myWM.swapBuffers();
 
+        }
     }
 }
 
