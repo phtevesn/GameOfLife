@@ -99,7 +99,7 @@ public class SIWindowManager {
             size[0] = win_width;
             size[1] = win_height;
         }
-        return size;
+        return size.clone();
     }
     public static SIWindowManager get(){
         if (glfwWindow < 0){
