@@ -98,14 +98,6 @@ public class SIRenderer {
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             int vbo = glGenBuffers();
             int ibo = glGenBuffers();
-            /*
-            float[] vertices = {OFFSET, winWidthHeight[1] - OFFSET - SIZE,
-                    OFFSET + SIZE, winWidthHeight[1] - OFFSET - SIZE,
-                    OFFSET + SIZE, winWidthHeight[1] - OFFSET,
-                    OFFSET, winWidthHeight[1] - OFFSET};
-            int[] indices = {0, 1, 2, 0, 2, 3};
-
-             */
             float[] vertices = generateTileVertices(NUM_ROWS, NUM_COLS);
             int[] indices = generateTileIndices(NUM_ROWS, NUM_COLS);
 
@@ -125,7 +117,6 @@ public class SIRenderer {
             glUniform3f(renderColorLocation, 1.0f, 0.498f, 0.153f);
             glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
             int VTD = 6 * NUM_ROWS * NUM_COLS; // need to process 6 Vertices To Draw 2 triangles
-
             glDrawElements(GL_TRIANGLES, VTD, GL_UNSIGNED_INT, 0L);
             myWM.swapBuffers();
 
@@ -133,12 +124,7 @@ public class SIRenderer {
     }
 
     private float[] generateTileVertices(final int rowTiles, final int columnTiles){
-        /*
-        float[] verticies = {OFFSET, winWidthHeight[1] - OFFSET - SIZE,
-                            OFFSET + SIZE, winWidthHeight[1] - OFFSET - SIZE,
-                            OFFSET + SIZE, winWidthHeight[1] - OFFSET,
-                            OFFSET, winWidthHeight[1] - OFFSET};
-        */
+
         int myIndx = rowTiles * columnTiles * VPT * FPV;
         int vCount = 0;
         float[] vertices = new float[myIndx];
