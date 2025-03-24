@@ -23,6 +23,7 @@ public class Driver {
         myBoard.swapLiveAndNext();
         System.out.println("\n[0, COLS) Board Randomized via FYK algorithm:");
         myBoard.printArray();
+        /*
         myBoard.loadFile("neighbors_test.txt");
         System.out.println("\n[0, 1] data file array:");
         myBoard.swapLiveAndNext();
@@ -32,6 +33,7 @@ public class Driver {
         System.out.println("\nNearest Neighbor sum array:");
         myBoard.printArray();
         myBoard.save("test_sum.txt");
+        */
     } // public static void main(String[] my_args)
 } // public class Driver
 
