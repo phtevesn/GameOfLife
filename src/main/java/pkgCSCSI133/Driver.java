@@ -1,13 +1,13 @@
 
 package pkgCSCSI133;
 
-import pkgSlUtils.XYPingPongArray;
+import pkgSIUtils.SIPingPongArray;
 
 public class Driver {
     public static void main(String[] my_args) {
         final int ROWS = 7, COLS = 7;
         int myMin = 10, myMax = 20;
-        XYPingPongArray myBoard = new XYPingPongArray(ROWS, COLS, myMin, myMax);
+        SIPingPongArray myBoard = new SIPingPongArray(ROWS, COLS, myMin, myMax);
         myBoard.swapLiveAndNext();
         System.out.println("[10, 20) Board:");
         myBoard.printArray();
