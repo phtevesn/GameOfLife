@@ -124,7 +124,6 @@ public class SIRenderer {
     }
 
     private float[] generateTileVertices(final int rowTiles, final int columnTiles){
-
         int myIndx = rowTiles * columnTiles * VPT * FPV;
         int vCount = 0;
         float[] vertices = new float[myIndx];

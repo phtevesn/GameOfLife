@@ -110,7 +110,7 @@ public class SIWindowManager {
         }
         return my_window;
     }
-    public static SIWindowManager get(int width, int height){
+    public static SIWindowManager get(final int width, final int height){
         setWinWidth(width, height);
         if (glfwWindow < 0){
             my_window = new SIWindowManager();
@@ -120,7 +120,7 @@ public class SIWindowManager {
         }
         return my_window;
     }
-    public static SIWindowManager get(int width, int height, int orgX, int orgY) {
+    public static SIWindowManager get(final int width, final int height, final int orgX, final int orgY) {
         my_window = get(width, height);
         setWindowPosition(orgX, orgY);
         return my_window;
