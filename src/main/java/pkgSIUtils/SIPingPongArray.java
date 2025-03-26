@@ -1,6 +1,9 @@
 package pkgSIUtils;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.Random;
+import java.util.Scanner;
 
 public class SIPingPongArray {
     private int ROWS;
@@ -9,7 +12,7 @@ public class SIPingPongArray {
     private int RAND_MAX;
     private int[][] liveArray;
     private int[][] nextArray;
-    private final int DEFAULT_INT = 99;
+    private int DEFAULT_INT;
     private Random rand;
 
     public SIPingPongArray(final int numRows, final int numCols,
@@ -20,6 +23,7 @@ public class SIPingPongArray {
         RAND_MAX = randMax;
         liveArray = new int[ROWS][COLS];
         nextArray = new int[ROWS][COLS];
+        DEFAULT_INT = 99;
         rand = new Random();
         randomizeInRandRange();
     }
@@ -46,6 +50,25 @@ public class SIPingPongArray {
 
     public void randomizeViaFisherYatesKnuth(){
         randomize();
+    }
+
+    public void loadFile(String fileName){
+        String pathName = "src\\main\\resources\\" + fileName;
+        File file = new File(pathName);
+
+        try (Scanner scanner = new Scanner(file)) {
+            int defaultInt = scanner.nextInt();
+            scanner.nextLine(); //flush buffer
+            int rows = scanner.nextInt();
+            int cols = scanner.nextInt();
+            scanner.nextLine(); //flush buffer
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + e.getMessage());
+        }
+
+    }
+    private void setAttributes(){
+
     }
 
     private void fillNextFromLive(){
