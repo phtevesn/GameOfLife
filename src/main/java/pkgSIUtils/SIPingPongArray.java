@@ -12,9 +12,9 @@ public class SIPingPongArray {
     private int[][] liveArray;
     private int[][] nextArray;
     private int DEFAULT_INT;
-    private Random rand;
+    private final Random rand;
     private record RCPair(int row, int col){}
-    private String pathToFiles = "src\\main\\resources\\";
+    private final String pathToFiles = "src\\main\\resources\\";
 
     public SIPingPongArray(final int numRows, final int numCols,
                            final int randMin, final int randMax) {
@@ -119,7 +119,7 @@ public class SIPingPongArray {
         }
     }
 
-    public void save(String dataFileName){
+    public void save(final String dataFileName){
         String pathName = pathToFiles + dataFileName;
         File file = new File(pathName);
 
@@ -134,11 +134,23 @@ public class SIPingPongArray {
                 for (int myVal : myRow){
                     myWriter.write(myVal + " ");
                 }
+                //fill with defaultInt here
+                if (myRow.length < ROWS){
+                    for (int defaultIntFill = 0; defaultIntFill <
+                            ROWS - myRow.length; defaultIntFill++){
+                        myWriter.write(DEFAULT_INT + " ");
+                    }
+                }
                 myWriter.newLine();
             }
         } catch (IOException e){
             e.printStackTrace();
         }
+    }
+
+    public void save(){
+        String fileName = "ppa_data.txt";
+        save(fileName);
     }
 
     private void fillNextFromInput(int[] flatArray){
