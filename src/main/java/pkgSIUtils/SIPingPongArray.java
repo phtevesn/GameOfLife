@@ -33,7 +33,7 @@ public class SIPingPongArray {
         int[][] temp = liveArray;
         liveArray = nextArray;
         nextArray = temp;
-        fillNextFromLive();
+        copyToNextArray();
     }
 
     public void printArray(){
@@ -81,7 +81,7 @@ public class SIPingPongArray {
             //creating new arrays to adjust for possible size change.
             swapLiveAndNext();
             nextArray = new int[ROWS][COLS];
-            fillNextFromLive();
+            copyToNextArray();
 
         } catch (FileNotFoundException e) {
             System.err.println("File not found: " + e.getMessage());
@@ -153,6 +153,10 @@ public class SIPingPongArray {
         save(fileName);
     }
 
+    public int[][] getArray(){
+        return liveArray.clone();
+    }
+
     private void fillNextFromInput(int[] flatArray){
         int flatArrayIndex = 0;
         for (int row = 0; row < ROWS; row++){
@@ -163,7 +167,8 @@ public class SIPingPongArray {
         }
     }
 
-    private void fillNextFromLive(){
+    //not sure if this is suppose to be public
+    private void copyToNextArray(){
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
                 nextArray[row][col] = liveArray[row][col];
