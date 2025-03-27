@@ -63,6 +63,26 @@ public class SIPingPongArray {
             int rows = scanner.nextInt();
             int cols = scanner.nextInt();
             scanner.nextLine(); //flush buffer
+
+            ROWS = rows;
+            COLS = cols;
+            DEFAULT_INT = defaultInt;
+            nextArray = new int[ROWS][COLS];
+
+            for (int row = 0; row < ROWS; row++) {
+                for (int col = 0; col < COLS; col++) {
+                    if (col == 0){
+                        scanner.nextInt(); //skip the row labels.
+                    }
+                    nextArray[row][col] = scanner.nextInt();
+                }
+                scanner.nextLine(); //flush buffer
+            }
+            //creating new arrays to adjust for possible size change.
+            swapLiveAndNext();
+            nextArray = new int[ROWS][COLS];
+            fillNextFromLive();
+
         } catch (FileNotFoundException e) {
             System.err.println("File not found: " + e.getMessage());
         }
@@ -149,7 +169,7 @@ public class SIPingPongArray {
                 nextArray[row][col] = rand.nextInt(RAND_MIN, RAND_MAX);
             }
         }
-        randomize();
+        //randomize();
     }
 
 
