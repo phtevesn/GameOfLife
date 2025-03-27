@@ -38,8 +38,10 @@ public class SIPingPongArray {
 
     public void printArray(){
         for (int row = 0; row < ROWS; row++) {
+            System.out.print("\t"+ row + "\t");
             for (int col = 0; col < COLS; col++) {
-                System.out.print(liveArray[row][col] + " ");
+
+                System.out.print(liveArray[row][col] + "\t");
             }
             System.out.println();
         }
