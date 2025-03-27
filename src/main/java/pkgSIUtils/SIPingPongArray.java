@@ -14,6 +14,7 @@ public class SIPingPongArray {
     private int[][] nextArray;
     private int DEFAULT_INT;
     private Random rand;
+    private record RCPair(int row, int col){}
 
     public SIPingPongArray(final int numRows, final int numCols,
                            final int randMin, final int randMax) {
@@ -67,9 +68,26 @@ public class SIPingPongArray {
         }
 
     }
-    private void setAttributes(){
+    public RCPair[] getNearestNeighborsArray(final int orgRow, final int orgCol){
+        final int NUM_NN = 8;
+        RCPair myRc = new RCPair(orgRow, orgCol);
+        RCPair[] neighbors = new RCPair[NUM_NN];
+        int nextRow = (orgRow + 1) % ROWS;
+        int nextCol = (orgCol + 1) % COLS;
+        int prevRow = (ROWS + orgRow- 1) % ROWS;
+        int prevCol = (ROWS + orgCol - 1) % COLS;
+        int[][] directions ={{nextRow, prevCol}, {nextRow, orgCol}, {nextRow, nextCol},
+                {orgRow,nextCol},{prevRow, nextCol}, {prevRow, orgCol}, {prevRow, prevCol},
+                {orgRow, prevCol}};
+        for (int index = 0; index < NUM_NN; index++) {
+            neighbors[index] = new RCPair(directions[index][0], directions[index][1]);
+        }
+        return neighbors;
+    }
+    public void updateToNearestNNSum(){
 
     }
+
 
     private void fillNextFromLive(){
         for (int row = 0; row < ROWS; row++) {
@@ -113,6 +131,9 @@ public class SIPingPongArray {
         }
         randomize();
     }
+
+
+
 
 
 
