@@ -85,9 +85,29 @@ public class SIPingPongArray {
         return neighbors;
     }
     public void updateToNearestNNSum(){
-
+        for (int row = 0; row < ROWS; row++){
+            for (int col = 0; col < COLS; col++){
+                int sum = 0;
+                RCPair[] neighbors = getNearestNeighborsArray(row, col);
+                for (int index = 0; index < neighbors.length; index++){
+                    int neighborRow = neighbors[index].row;
+                    int neighborCol = neighbors[index].col;
+                    sum += liveArray[neighborRow][neighborCol];
+                }
+                nextArray[row][col] = sum;
+            }
+        }
     }
 
+    private void fillNextFromInput(int[] flatArray){
+        int flatArrayIndex = 0;
+        for (int row = 0; row < ROWS; row++){
+            for (int col = 0; col < COLS; col++){
+                nextArray[row][col] = flatArray[flatArrayIndex];
+                flatArrayIndex++;
+            }
+        }
+    }
 
     private void fillNextFromLive(){
         for (int row = 0; row < ROWS; row++) {
