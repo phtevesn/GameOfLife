@@ -1,7 +1,6 @@
 package pkgSIUtils;
 
-import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.*;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -15,6 +14,7 @@ public class SIPingPongArray {
     private int DEFAULT_INT;
     private Random rand;
     private record RCPair(int row, int col){}
+    private String pathToFiles = "src\\main\\resources\\";
 
     public SIPingPongArray(final int numRows, final int numCols,
                            final int randMin, final int randMax) {
@@ -54,7 +54,7 @@ public class SIPingPongArray {
     }
 
     public void loadFile(String fileName){
-        String pathName = "src\\main\\resources\\" + fileName;
+        String pathName = pathToFiles + fileName;
         File file = new File(pathName);
 
         try (Scanner scanner = new Scanner(file)) {
@@ -86,8 +86,8 @@ public class SIPingPongArray {
         } catch (FileNotFoundException e) {
             System.err.println("File not found: " + e.getMessage());
         }
-
     }
+
     public RCPair[] getNearestNeighborsArray(final int orgRow, final int orgCol){
         final int NUM_NN = 8;
         RCPair myRc = new RCPair(orgRow, orgCol);
@@ -116,6 +116,28 @@ public class SIPingPongArray {
                 }
                 nextArray[row][col] = sum;
             }
+        }
+    }
+
+    public void save(String dataFileName){
+        String pathName = pathToFiles + dataFileName;
+        File file = new File(pathName);
+
+        try(BufferedWriter myWriter = new BufferedWriter(new FileWriter(file))){
+            myWriter.write(Integer.toString(DEFAULT_INT));
+            myWriter.newLine();
+            myWriter.write(Integer.toString(ROWS) + " " + Integer.toString(COLS));
+            myWriter.newLine();
+            int lineNumber = 0;
+            for (int[] myRow: liveArray){
+                myWriter.write(lineNumber++ + " ");
+                for (int myVal : myRow){
+                    myWriter.write(myVal + " ");
+                }
+                myWriter.newLine();
+            }
+        } catch (IOException e){
+            e.printStackTrace();
         }
     }
 

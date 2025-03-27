@@ -31,8 +31,7 @@ public class Driver {
         myBoard.swapLiveAndNext();
         System.out.println("\nNearest Neighbor sum array:");
         myBoard.printArray();
-
-        //myBoard.save("test_sum.txt");
+        myBoard.save("test_sum.txt");
 
     } // public static void main(String[] my_args)
 } // public class Driver
