@@ -176,7 +176,8 @@ public class SIPingPongArray {
     }
 
     public int[][] getArray(){
-        return liveArray.clone();
+            return Arrays.stream(liveArray)
+            .map(int[]::clone).toArray(int[][]::new);
     }
 
     private void fillNextFromInput(int[] flatArray){
