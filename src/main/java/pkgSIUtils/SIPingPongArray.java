@@ -12,12 +12,29 @@ public class SIPingPongArray {
     private int[][] liveArray;
     private int[][] nextArray;
     private int DEFAULT_INT;
-    private final Random rand;
+    private final Random rand = new Random();
     private record RCPair(int row, int col){}
     private final String pathToFiles = "src\\main\\resources\\";
+    private final int DEAD = 0;
+    private final int LIVE = 1;
 
+    public SIPingPongArray(final int numRows, final int numCols) {
+        intializeVariables(numRows, numCols, 0, 1);
+        setBoardToDead();
+    }
+
+    public SIPingPongArray(final int numRows, final int numCols, final int numLiveCells){
+        this(numRows, numCols);
+        addLiveCells(numLiveCells);
+    }
     public SIPingPongArray(final int numRows, final int numCols,
                            final int randMin, final int randMax) {
+        intializeVariables(numRows, numCols, randMin, randMax);
+        randomizeInRandRange();
+    }
+
+    private void intializeVariables(final int numRows, final int numCols,
+                                    final int randMin, final int randMax) {
         ROWS = numRows;
         COLS = numCols;
         RAND_MIN = randMin;
@@ -25,8 +42,6 @@ public class SIPingPongArray {
         liveArray = new int[ROWS][COLS];
         nextArray = new int[ROWS][COLS];
         DEFAULT_INT = 99;
-        rand = new Random();
-        randomizeInRandRange();
     }
 
     public void swapLiveAndNext(){
@@ -193,7 +208,7 @@ public class SIPingPongArray {
         }
     }
 
-    private void randomizeInRange(){
+    private void setBoardToDead(){
         int nextArrayIndex = 0;
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
@@ -202,6 +217,9 @@ public class SIPingPongArray {
             }
         }
         randomize();
+    }
+    private void addLiveCells(final int liveCells){
+
     }
 
     private void randomizeInRandRange(){
@@ -212,10 +230,4 @@ public class SIPingPongArray {
         }
         //randomize();
     }
-
-
-
-
-
-
 }
