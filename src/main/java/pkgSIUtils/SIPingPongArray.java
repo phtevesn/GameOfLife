@@ -5,36 +5,35 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class SIPingPongArray {
-    private int ROWS;
-    private int COLS;
+    protected int ROWS;
+    protected int COLS;
     private int RAND_MIN;
     private int RAND_MAX;
-    private int[][] liveArray;
-    private int[][] nextArray;
-    private int DEFAULT_INT;
+    protected int[][] liveArray;
+    protected int[][] nextArray;
+    protected int DEFAULT_INT;
     private final Random rand = new Random();
     private record RCPair(int row, int col){}
-    private final String pathToFiles = "src\\main\\resources\\";
-    private final int DEAD = 0;
-    private final int LIVE = 1;
+    protected final String pathToFiles = "src\\main\\resources\\";
+    private final int DEFAULT_SIZE = 5;
+
+    public SIPingPongArray(){
+        intializeVariables(DEFAULT_SIZE, DEFAULT_SIZE, 0, DEFAULT_SIZE*DEFAULT_SIZE);
+        randomizeInRandRange();
+    }
 
     public SIPingPongArray(final int numRows, final int numCols) {
-        intializeVariables(numRows, numCols, 0, 1);
-        setBoardToDead();
+        intializeVariables(numRows, numCols, 0, numRows*numCols);
+        randomizeInRandRange();
     }
 
-    public SIPingPongArray(final int numRows, final int numCols, final int numLiveCells){
-        this(numRows, numCols);
-        addLiveCells(numLiveCells);
-        randomize();
-    }
     public SIPingPongArray(final int numRows, final int numCols,
                            final int randMin, final int randMax) {
         intializeVariables(numRows, numCols, randMin, randMax);
         randomizeInRandRange();
     }
 
-    private void intializeVariables(final int numRows, final int numCols,
+    protected void intializeVariables(final int numRows, final int numCols,
                                     final int randMin, final int randMax) {
         ROWS = numRows;
         COLS = numCols;
@@ -206,26 +205,6 @@ public class SIPingPongArray {
             int temp = nextArray[curRow][curCol];
             nextArray[curRow][curCol] = nextArray[nextRow][nextCol];
             nextArray[nextRow][nextCol] = temp;
-        }
-    }
-
-    private void setBoardToDead(){
-        for (int row = 0; row < ROWS; row++) {
-            for (int col = 0; col < COLS; col++) {
-                nextArray[row][col] = DEAD;
-            }
-        }
-    }
-    private void addLiveCells(final int liveCells){
-        int count = 0;
-        for (int row = 0; row < ROWS; row++) {
-            for (int col = 0; col < COLS; col++) {
-                if (count >= liveCells){
-                    return;
-                }
-                nextArray[row][col] = LIVE;
-                count++;
-            }
         }
     }
 
