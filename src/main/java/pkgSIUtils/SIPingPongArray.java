@@ -16,7 +16,7 @@ public class SIPingPongArray {
     private final Random rand = new Random();
     private record RCPair(int row, int col){}
     protected final String pathToFiles = "src\\main\\resources\\";
-    private final int DEFAULT_SIZE = 5;
+    protected final int DEFAULT_SIZE = 5;
 
     public SIPingPongArray(){
         intializeVariables(DEFAULT_SIZE, DEFAULT_SIZE, 0, DEFAULT_SIZE*DEFAULT_SIZE);
@@ -74,46 +74,13 @@ public class SIPingPongArray {
 
     public void loadFile(String fileName){
         String pathName = pathToFiles + fileName;
-        File file = new File(pathName);
-        /*
-        try (Scanner scanner = new Scanner(file)) {
-            int defaultInt = scanner.nextInt();
-            scanner.nextLine(); //flush buffer
-            int rows = scanner.nextInt();
-            int cols = scanner.nextInt();
-            scanner.nextLine(); //flush buffer
-
-            ROWS = rows;
-            COLS = cols;
-            DEFAULT_INT = defaultInt;
-            nextArray = new int[ROWS][COLS];
-
-            for (int row = 0; row < ROWS; row++) {
-                for (int col = 0; col < COLS; col++) {
-                    if (col == 0){
-                        scanner.nextInt(); //skip the row labels.
-                    }
-                    nextArray[row][col] = scanner.nextInt();
-                }
-                scanner.nextLine(); //flush buffer
-            }
-            //creating new arrays to adjust for possible size change.
-            swapLiveAndNext();
-            nextArray = new int[ROWS][COLS];
-            copyToNextArray();
-
-        } catch (FileNotFoundException e) {
-            System.err.println("File not found: " + e.getMessage());
-        }
-
-         */
-
         try {
             BufferedReader myReader = new BufferedReader(new FileReader(pathName));
             DEFAULT_INT = Integer.parseInt(myReader.readLine());
             String[] size = myReader.readLine().split("\\s+");
             ROWS = Integer.parseInt(size[0]);
             COLS = Integer.parseInt(size[1]);
+            nextArray = new int[ROWS][COLS];
 
             String line;
             while ((line = myReader.readLine()) != null) {
@@ -125,10 +92,17 @@ public class SIPingPongArray {
 
                 for (int curCol = 1; curCol < readRow.length; ++curCol) {
                     nextArray[curRow][curCol-1] = readRow[curCol];
-                }  //  for(int curCol = 0; curCol < readRow.length; ++curCol)
+                }
+                //fill extra spaces with default_int
+                if (ROWS+1 - readRow.length > 0){
+                    for (int finishCol = readRow.length - 1; finishCol < ROWS; ++finishCol) {
+                        nextArray[curRow][finishCol] = DEFAULT_INT;
+                    }
+                }
+                //  for(int curCol = 0; curCol < readRow.length; ++curCol)
             }  //  while ((line = myReader.readLine()) != null)
-
             myReader.close();
+            liveArray = nextArray.clone();
         } catch (IOException e) {
             e.printStackTrace();
         }
