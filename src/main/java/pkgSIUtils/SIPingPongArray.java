@@ -81,6 +81,7 @@ public class SIPingPongArray {
             ROWS = Integer.parseInt(size[0]);
             COLS = Integer.parseInt(size[1]);
             nextArray = new int[ROWS][COLS];
+            liveArray = new int[ROWS][COLS];
 
             String line;
             while ((line = myReader.readLine()) != null) {
@@ -102,7 +103,8 @@ public class SIPingPongArray {
                 //  for(int curCol = 0; curCol < readRow.length; ++curCol)
             }  //  while ((line = myReader.readLine()) != null)
             myReader.close();
-            liveArray = nextArray.clone();
+            swapLiveAndNext();
+            copyToNextArray();
         } catch (IOException e) {
             e.printStackTrace();
         }
