@@ -26,6 +26,7 @@ public class SIPingPongArray {
     public SIPingPongArray(final int numRows, final int numCols, final int numLiveCells){
         this(numRows, numCols);
         addLiveCells(numLiveCells);
+        randomize();
     }
     public SIPingPongArray(final int numRows, final int numCols,
                            final int randMin, final int randMax) {
@@ -209,17 +210,23 @@ public class SIPingPongArray {
     }
 
     private void setBoardToDead(){
-        int nextArrayIndex = 0;
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
-                nextArray[row][col] = nextArrayIndex;
-                nextArrayIndex++;
+                nextArray[row][col] = DEAD;
             }
         }
-        randomize();
     }
     private void addLiveCells(final int liveCells){
-
+        int count = 0;
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+                if (count >= liveCells){
+                    return;
+                }
+                nextArray[row][col] = LIVE;
+                count++;
+            }
+        }
     }
 
     private void randomizeInRandRange(){
