@@ -1,6 +1,7 @@
 package pkgSIUtils;
 
 import java.io.*;
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -70,10 +71,11 @@ public class SIPingPongArray {
         randomize();
     }
 
+
     public void loadFile(String fileName){
         String pathName = pathToFiles + fileName;
         File file = new File(pathName);
-
+        /*
         try (Scanner scanner = new Scanner(file)) {
             int defaultInt = scanner.nextInt();
             scanner.nextLine(); //flush buffer
@@ -102,6 +104,33 @@ public class SIPingPongArray {
 
         } catch (FileNotFoundException e) {
             System.err.println("File not found: " + e.getMessage());
+        }
+
+         */
+
+        try {
+            BufferedReader myReader = new BufferedReader(new FileReader(pathName));
+            DEFAULT_INT = Integer.parseInt(myReader.readLine());
+            String[] size = myReader.readLine().split("\\s+");
+            ROWS = Integer.parseInt(size[0]);
+            COLS = Integer.parseInt(size[1]);
+
+            String line;
+            while ((line = myReader.readLine()) != null) {
+                // Process each line here
+                int[] readRow = Arrays.stream(line.split("\\s+"))
+                        .mapToInt(Integer::parseInt)
+                        .toArray();
+                int curRow = readRow[0];
+
+                for (int curCol = 1; curCol < readRow.length; ++curCol) {
+                    nextArray[curRow][curCol-1] = readRow[curCol];
+                }  //  for(int curCol = 0; curCol < readRow.length; ++curCol)
+            }  //  while ((line = myReader.readLine()) != null)
+
+            myReader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
