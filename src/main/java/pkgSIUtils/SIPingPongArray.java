@@ -14,7 +14,7 @@ public class SIPingPongArray {
     protected int[][] nextArray;
     protected int DEFAULT_INT;
     private final Random rand = new Random();
-    private record RCPair(int row, int col){}
+    protected record RCPair(int row, int col){}
     protected final String pathToFiles = "src\\main\\resources\\";
     protected final int DEFAULT_SIZE = 5;
 
@@ -129,16 +129,21 @@ public class SIPingPongArray {
     public void updateToNearestNNSum(){
         for (int row = 0; row < ROWS; row++){
             for (int col = 0; col < COLS; col++){
-                int sum = 0;
-                RCPair[] neighbors = getNearestNeighborsArray(row, col);
-                for (int index = 0; index < neighbors.length; index++){
-                    int neighborRow = neighbors[index].row;
-                    int neighborCol = neighbors[index].col;
-                    sum += liveArray[neighborRow][neighborCol];
-                }
+                int sum = sumOfNN(row, col);
                 nextArray[row][col] = sum;
             }
         }
+    }
+
+    protected int sumOfNN(int row, int col){
+        int sum = 0;
+        RCPair[] neighbors = getNearestNeighborsArray(row, col);
+        for (int index = 0; index < neighbors.length; index++){
+            int neighborRow = neighbors[index].row;
+            int neighborCol = neighbors[index].col;
+            sum += liveArray[neighborRow][neighborCol];
+        }
+        return sum;
     }
 
     public void save(final String dataFileName){

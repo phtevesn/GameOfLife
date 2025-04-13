@@ -14,7 +14,10 @@ class DriverTest_1 {
         ult_2();
         ult_3();
         ult_4();
+        test();
     } // public static void main(String[] args)
+
+
 
     private static boolean ult_1() {
         boolean retVal = false;
@@ -134,7 +137,7 @@ class DriverTest_1 {
             }
         }
         return false;
-    }
+    } //private static boolean areDifferent()
     /*
     private static void printArray(int[][] array){
         for (int row = 0; row < array.length; row++) {
@@ -146,4 +149,13 @@ class DriverTest_1 {
     }
      */
 
+    private static void test(){
+        //11 at 3 3
+        SIPingPongArrayLive test = new SIPingPongArrayLive();
+        test.loadFile(inputFile);
+        test.swapLiveAndNext();
+
+        int x = test.countLiveDegreeTwoNeighbors(3,3);
+        System.out.println(x);
+    }
 }

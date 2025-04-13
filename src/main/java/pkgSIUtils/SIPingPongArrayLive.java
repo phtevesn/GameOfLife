@@ -16,6 +16,18 @@ public class SIPingPongArrayLive extends SIPingPongArray {
         randomizeViaFisherYatesKnuth();
     }
 
+    //sum of the second degree
+    public int countLiveDegreeTwoNeighbors(int row, int col){
+        int sum = sumOfNN(row, col);
+        RCPair[] degreeOne = getNearestNeighborsArray(row, col);
+        for (int index = 0; index < degreeOne.length; index++){
+            RCPair[] degreeTwo = getNearestNeighborsArray(degreeOne[index].row(), degreeOne[index].col());
+            sum += nextArray[degreeTwo[index].row()][degreeTwo[index].col()];
+            sum += nextArray[degreeTwo[(index+1)%8].row()][degreeTwo[(index+1)%8].col()];
+        }
+        return sum;
+    }
+
     public void invertArray(){
         for (int row = 0; row < ROWS; row++){
             for (int col = 0; col < COLS; col++){
@@ -26,11 +38,6 @@ public class SIPingPongArrayLive extends SIPingPongArray {
                 }
             }
         }
-    }
-    //what is this suppose to accomplish
-    public int countLiveDegreeTwoNeighbors(int row, int col){
-
-        return 0;
     }
 
     private void addLiveCells(final int liveCells){
@@ -45,6 +52,7 @@ public class SIPingPongArrayLive extends SIPingPongArray {
             }
         }
     }
+
 
     public boolean compareArrays(int[][] otherArray){
         for (int row = 0; row < ROWS; row++) {
