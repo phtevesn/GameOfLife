@@ -8,8 +8,18 @@ import pkgSIUtils.SIWindowManager;
 
 public class Driver {
     public static void main(String[] args) {
-        SIGoLArray test = new SIGoLArray(args[0]);
-        test.printArray();
+        final int DEFAULT_SIZE = 100;
+        SIGoLArray myGoLA;
+        if (args.length >= 1){
+            myGoLA = new SIGoLArray(args[0]);
+        } else {
+            myGoLA = new SIGoLArray(DEFAULT_SIZE, DEFAULT_SIZE);
+        }
+        myGoLA.printArray();
+
+
+
+
         final int numRows = 6, numCols = 7, polyLength = 50, polyOffset = 10,
                 polyPadding = 20;
         final int winWidth = (polyLength + polyPadding) * numCols + 2 * polyOffset;

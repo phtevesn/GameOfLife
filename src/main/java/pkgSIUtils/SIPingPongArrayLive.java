@@ -2,8 +2,7 @@ package pkgSIUtils;
 
 public class SIPingPongArrayLive extends SIPingPongArray {
 
-    protected final int DEAD = 0;
-    protected final int LIVE = 1;
+
 
     public SIPingPongArrayLive() {
         intializeVariables(DEFAULT_SIZE, DEFAULT_SIZE, DEAD, LIVE);
@@ -52,7 +51,6 @@ public class SIPingPongArrayLive extends SIPingPongArray {
             }
         }
     }
-
 
     public boolean compareArrays(int[][] otherArray){
         for (int row = 0; row < ROWS; row++) {

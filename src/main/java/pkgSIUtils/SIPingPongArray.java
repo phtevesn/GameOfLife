@@ -17,6 +17,8 @@ public class SIPingPongArray {
     protected record RCPair(int row, int col){}
     protected final String pathToFiles = "src\\main\\resources\\";
     protected final int DEFAULT_SIZE = 5;
+    protected final int DEAD = 0;
+    protected final int LIVE = 1;
 
     public SIPingPongArray(){
         intializeVariables(DEFAULT_SIZE, DEFAULT_SIZE, 0, DEFAULT_SIZE*DEFAULT_SIZE);
@@ -34,15 +36,18 @@ public class SIPingPongArray {
         randomizeInRandRange();
     }
 
-    protected void intializeVariables(final int numRows, final int numCols,
-                                    final int randMin, final int randMax) {
+    protected void intializeVariables(final int numRows, final int numCols){
         ROWS = numRows;
         COLS = numCols;
-        RAND_MIN = randMin;
-        RAND_MAX = randMax;
         liveArray = new int[ROWS][COLS];
         nextArray = new int[ROWS][COLS];
         DEFAULT_INT = 99;
+    }
+    protected void intializeVariables(final int numRows, final int numCols,
+                                    final int randMin, final int randMax) {
+        intializeVariables(numRows, numCols);
+        RAND_MIN = randMin;
+        RAND_MAX = randMax;
     }
 
     public void swapLiveAndNext(){
