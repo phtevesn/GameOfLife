@@ -29,7 +29,6 @@ public class SIRenderer {
     private final int VPT = 4;
     private final int FPV = 2;
     private final int IPV = 6;
-
     private int shader_program;
 
 
@@ -50,7 +49,6 @@ public class SIRenderer {
         NUM_ROWS = rows;
         NUM_COLS = cols;
         myWM.updateContextToThis();
-
         renderLoop();
         myWM.destroyGlfwWindow();
     }

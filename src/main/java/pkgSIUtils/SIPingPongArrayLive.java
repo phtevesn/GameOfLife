@@ -64,10 +64,7 @@ public class SIPingPongArrayLive extends SIPingPongArray {
         }
         return true;
     }
-
     public int getDefaultValue(){
         return DEFAULT_INT;
     }
-
-
 }
