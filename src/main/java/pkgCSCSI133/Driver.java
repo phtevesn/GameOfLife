@@ -8,20 +8,21 @@ import pkgSIUtils.SIWindowManager;
 
 public class Driver {
     public static void main(String[] args) {
-        final int DEFAULT_SIZE = 100;
+        final int DEFAULT_R0WS = 100, DEFAULT_COLS = 100;
         SIGoLArray myGoLA;
         if (args.length >= 1){
             myGoLA = new SIGoLArray(args[0]);
         } else {
-            myGoLA = new SIGoLArray(DEFAULT_SIZE, DEFAULT_SIZE);
+            myGoLA = new SIGoLArray(DEFAULT_R0WS, DEFAULT_COLS);
         }
-        myGoLA.printArray();
+        int[][] goLArray = myGoLA.getArray(); //get the width and height of array when loaded in
+        final int numRows = goLArray.length;
+        final int numCols = goLArray[0].length;
 
 
 
-
-        final int numRows = 6, numCols = 7, polyLength = 50, polyOffset = 10,
-                polyPadding = 20;
+        final int polyLength = 30, polyOffset = 10,
+                polyPadding = 5;
         final int winWidth = (polyLength + polyPadding) * numCols + 2 * polyOffset;
         final int winHeight = (polyLength + polyPadding) * numRows + 2 *
                 polyOffset;
