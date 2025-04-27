@@ -9,13 +9,14 @@ public class SIGoLArray extends SIPingPongArray{
     }
     public SIGoLArray(final int rows, final int cols){
         intializeVariables(rows, cols);
+        liveCellCount = (rows * cols)/5; //20% of will be live cells
+        fillLive();
     }
     public SIGoLArray(final int rows, final int cols, final int numAlive){
-        this(rows, cols);
+        intializeVariables(rows, cols);
         liveCellCount = numAlive;
         fillLive();
     }
-
     public void onTickUpdate(){
 
     }
