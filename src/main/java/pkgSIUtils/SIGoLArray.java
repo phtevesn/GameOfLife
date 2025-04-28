@@ -19,7 +19,27 @@ public class SIGoLArray extends SIPingPongArray{
         fillLive();
     }
     public void onTickUpdate(){
-
+        for (int row = 0; row < ROWS; row++){
+            for (int col = 0; col < COLS; col++){
+                int sumNN = sumOfNN(row, col);
+                if (liveArray[row][col] == LIVE){
+                    if (sumNN == 2){
+                        nextArray[row][col] = LIVE;
+                    } else if (sumNN == 3) {
+                        nextArray[row][col] = LIVE;
+                    } else {
+                        nextArray[row][col] = DEAD;
+                    }
+                } else {
+                    if (sumNN == 3){
+                        nextArray[row][col] = LIVE;
+                    } else {
+                        nextArray[row][col] = DEAD;
+                    }
+                }
+            }
+        }
+        swapLiveAndNext();
     }
     private int countLiveCells(){
         int liveCells = 0;

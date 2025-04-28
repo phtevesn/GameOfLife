@@ -120,14 +120,16 @@ public class SIRenderer {
     }
     private void renderObjects(){
         while (!myWM.isGlfwWindowClosed()) {
+            try {
+                Thread.sleep(200);
+            } catch(InterruptedException e) {
+                e.printStackTrace();
+            }
             glfwPollEvents();
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             int vbo = glGenBuffers();
             int ibo = glGenBuffers();
-            /*
-            float[] vertices = myGM.generateTileVertices(NUM_ROWS, NUM_COLS);
-            int[] indices = myGM.generateTileIndices(NUM_ROWS, NUM_COLS);
-            */
+
             float[] vertices = myGM.generateTileVertices(myGoLA);
             int[] indices = myGM.generateTileIndices(myGoLA);
             
@@ -149,8 +151,9 @@ public class SIRenderer {
             int VTD = 6 * NUM_ROWS * NUM_COLS; // need to process 6 Vertices To Draw 2 triangles
             glDrawElements(GL_TRIANGLES, VTD, GL_UNSIGNED_INT, 0L);
             myWM.swapBuffers();
-
+            myGoLA.onTickUpdate();
         }
+
     }
 
 
