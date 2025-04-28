@@ -32,23 +32,57 @@ public class SIGeometryManager {
     protected float[] generateTilesVertices(final SIGoLArray myGolA, float[] vertices){}
 
      */
-    protected float[] generateTileVertices(final SIGoLArray myGolA){
-        int totalVertices = myGolA.liveCellCount * VPT * FPV;
+    private float[] calculateVertices(final int totalVertices, int[][] liveArray){
         float[] vertices = new float[totalVertices];
         int verticesIndex = 0;
-        int[][] liveArray = myGolA.getArray();
         for (int row = 0; row < NUM_ROWS; row++){
             for (int col = 0; col < NUM_COLS; col++){
                 if (liveArray[row][col] == 1){
                     int xmin = OFFSET + (PADDING * col) + (SIZE * col);
                     int ymin = winWidthHeight[1] - OFFSET - SIZE - (PADDING * row) - (SIZE * row);
                     int[] directions = {xmin, ymin, xmin+SIZE, ymin, xmin+SIZE,
-                                    ymin+SIZE, xmin, ymin+SIZE};
+                            ymin+SIZE, xmin, ymin+SIZE};
                     for (int index = 0; index < directions.length; index++){
                         vertices[verticesIndex] = directions[index];
                         verticesIndex++;
                     }
                 }
+            }
+        }
+        return vertices;
+    }
+
+    protected float[] generateTileVertices(final SIGoLArray myGolA){
+        int totalVertices = myGolA.liveCellCount * VPT * FPV;
+        int[][] liveArray = myGolA.getArray();
+        return calculateVertices(totalVertices, liveArray);
+    }
+
+
+    protected float[] generateTileVertices(final int rowTiles, final int columnTiles){
+        int myIndx = rowTiles * columnTiles * VPT * FPV;
+        int vCount = 0;
+        float[] vertices = new float[myIndx];
+        for (int row = 0; row < rowTiles; row++) {
+            for (int column = 0; column < columnTiles; column++) {
+                int xmin = OFFSET + (PADDING * column) + (SIZE * column);
+                int ymin = winWidthHeight[1] - OFFSET - SIZE - (PADDING * row) - (SIZE * row);
+                vertices[vCount] = xmin;
+                vCount++;
+                vertices[vCount] = ymin;
+                vCount++;
+                vertices[vCount] = xmin + SIZE;
+                vCount++;
+                vertices[vCount] = ymin;
+                vCount++;
+                vertices[vCount] = xmin + SIZE;
+                vCount++;
+                vertices[vCount] = ymin + SIZE;
+                vCount++;
+                vertices[vCount] = xmin;
+                vCount++;
+                vertices[vCount] = ymin + SIZE;
+                vCount++;
             }
         }
         return vertices;
@@ -95,32 +129,5 @@ public class SIGeometryManager {
     }
 
 
-    protected float[] generateTileVertices(final int rowTiles, final int columnTiles){
-        int myIndx = rowTiles * columnTiles * VPT * FPV;
-        int vCount = 0;
-        float[] vertices = new float[myIndx];
-        for (int row = 0; row < rowTiles; row++) {
-            for (int column = 0; column < columnTiles; column++) {
-                int xmin = OFFSET + (PADDING * column) + (SIZE * column);
-                int ymin = winWidthHeight[1] - OFFSET - SIZE - (PADDING * row) - (SIZE * row);
-                vertices[vCount] = xmin;
-                vCount++;
-                vertices[vCount] = ymin;
-                vCount++;
-                vertices[vCount] = xmin + SIZE;
-                vCount++;
-                vertices[vCount] = ymin;
-                vCount++;
-                vertices[vCount] = xmin + SIZE;
-                vCount++;
-                vertices[vCount] = ymin + SIZE;
-                vCount++;
-                vertices[vCount] = xmin;
-                vCount++;
-                vertices[vCount] = ymin + SIZE;
-                vCount++;
-            }
-        }
-        return vertices;
-    }
+
 }

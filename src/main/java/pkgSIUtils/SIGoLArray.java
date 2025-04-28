@@ -40,6 +40,7 @@ public class SIGoLArray extends SIPingPongArray{
             }
         }
         swapLiveAndNext();
+        liveCellCount = countLiveCells();
     }
     private int countLiveCells(){
         int liveCells = 0;
