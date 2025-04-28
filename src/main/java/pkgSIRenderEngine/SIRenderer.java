@@ -1,4 +1,6 @@
 package pkgSIRenderEngine;
+import pkgSIUtils.SIGoLArray;
+import pkgSIUtils.SIPingPongArray;
 import pkgSIUtils.SIWindowManager;
 
 import org.joml.Matrix4f;
@@ -28,29 +30,55 @@ public class SIRenderer {
     private int[] winWidthHeight;
     private final int VPT = 4;
     private final int FPV = 2;
-    private final int IPV = 6;
+    private final int IPV = 6; //may have to create a spot file for this
     private int shader_program;
+    private SIGeometryManager myGM;
+    private SIGoLArray myGoLA;
+
 
 
     public SIRenderer(final SIWindowManager myWM) {
+        this.myWM = myWM;
+        intialize();
+    }
+
+    public SIRenderer(final SIWindowManager myWM, final SIGoLArray golArray) {
+        this(myWM);
+        myGoLA = golArray;
+    }
+
+    private void intialize(){
         viewProjMatrix = new Matrix4f();
         myFloatBuffer = BufferUtils.createFloatBuffer(OGL_MATRIX_SIZE);
-        this.myWM = myWM;
         vpMatLocation = 0;
         renderColorLocation = 0;
         winWidthHeight = myWM.getWindowSize();
     }
 
+    public void render(){
+        myWM.updateContextToThis();
+        renderLoop();
+        myWM.destroyGlfwWindow();
+    }
+
     public void render(final int offset, final int padding,
-                       final int size, final int rows, final int cols) {
+                      final int size, final int rows, final int cols) {
+        setParameters(offset, padding, size, rows, cols);
+        render();
+    }
+
+    public void setParameters(final int offset, final int padding,
+                              final int size, final int rows, final int cols){
         OFFSET = offset;
         PADDING = padding;
         SIZE = size;
         NUM_ROWS = rows;
         NUM_COLS = cols;
-        myWM.updateContextToThis();
-        renderLoop();
-        myWM.destroyGlfwWindow();
+        myGM = new SIGeometryManager(NUM_ROWS, NUM_COLS, OFFSET, SIZE, PADDING, winWidthHeight);
+    }
+
+    public void setGoLArray(final SIGoLArray golArray){
+        myGoLA = golArray;
     }
 
     private void renderLoop(){
@@ -96,9 +124,13 @@ public class SIRenderer {
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             int vbo = glGenBuffers();
             int ibo = glGenBuffers();
-            float[] vertices = generateTileVertices(NUM_ROWS, NUM_COLS);
-            int[] indices = generateTileIndices(NUM_ROWS, NUM_COLS);
-
+            /*
+            float[] vertices = myGM.generateTileVertices(NUM_ROWS, NUM_COLS);
+            int[] indices = myGM.generateTileIndices(NUM_ROWS, NUM_COLS);
+            */
+            float[] vertices = myGM.generateTileVertices(myGoLA);
+            int[] indices = myGM.generateTileIndices(myGoLA);
+            
             glBindBuffer(GL_ARRAY_BUFFER, vbo);
             glBufferData(GL_ARRAY_BUFFER, (FloatBuffer) BufferUtils.
                     createFloatBuffer(vertices.length).
@@ -121,57 +153,8 @@ public class SIRenderer {
         }
     }
 
-    private float[] generateTileVertices(final int rowTiles, final int columnTiles){
-        int myIndx = rowTiles * columnTiles * VPT * FPV;
-        int vCount = 0;
-        float[] vertices = new float[myIndx];
-        for (int row = 0; row < rowTiles; row++) {
-            for (int column = 0; column < columnTiles; column++) {
-                int xmin = OFFSET + (PADDING * column) + (SIZE * column);
-                int ymin = winWidthHeight[1] - OFFSET - SIZE - (PADDING * row) - (SIZE * row);
-                vertices[vCount] = xmin;
-                vCount++;
-                vertices[vCount] = ymin;
-                vCount++;
-                vertices[vCount] = xmin + SIZE;
-                vCount++;
-                vertices[vCount] = ymin;
-                vCount++;
-                vertices[vCount] = xmin + SIZE;
-                vCount++;
-                vertices[vCount] = ymin + SIZE;
-                vCount++;
-                vertices[vCount] = xmin;
-                vCount++;
-                vertices[vCount] = ymin + SIZE;
-                vCount++;
-            }
-        }
-        return vertices;
-    }
-    private int[] generateTileIndices(final int rows, final int cols) {
-        int numIndices = IPV * rows * cols;
-        int[] indices = new int[numIndices];
-        int indicesCount = 0;
-        int tileNum = rows*cols;
-        for (int tileNumCount = 0; tileNumCount < tileNum; tileNumCount++) {
-            //int startIndex = tileNumCount * IPV; //6
-            int startIV = tileNumCount * VPT; //4
-            indices[indicesCount] = startIV;
-            indicesCount++;
-            indices[indicesCount] = startIV + 1;
-            indicesCount++;
-            indices[indicesCount] = startIV + 2;
-            indicesCount++;
-            indices[indicesCount] = startIV;
-            indicesCount++;
-            indices[indicesCount] = startIV + 2;
-            indicesCount++;
-            indices[indicesCount] = startIV + 3;
-            indicesCount++;
-        }
-        return indices;
-    }
+
+
 
 }
 

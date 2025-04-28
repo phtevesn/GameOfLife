@@ -129,7 +129,6 @@ public class SIWindowManager {
         win_width = width;
         win_height = height;
     }
-
     public static void setWindowPosition(int orgX, int orgY) {
         if (glfwWindow > 0) {
             glfwSetWindowPos(glfwWindow, orgX, orgY);

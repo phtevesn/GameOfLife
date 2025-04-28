@@ -2,10 +2,11 @@ package pkgSIUtils;
 
 public class SIGoLArray extends SIPingPongArray{
     final private int DEFAULT_SIZE = 50;
-    public int liveCellCount; //not sure when i will need this yet
+    public int liveCellCount;
 
     public SIGoLArray(final String myDataFile){
         loadFile(myDataFile);
+        liveCellCount = countLiveCells();
     }
     public SIGoLArray(final int rows, final int cols){
         intializeVariables(rows, cols);
@@ -20,6 +21,17 @@ public class SIGoLArray extends SIPingPongArray{
     public void onTickUpdate(){
 
     }
+    private int countLiveCells(){
+        int liveCells = 0;
+        for (int row = 0; row < ROWS; row++){
+            for (int col = 0; col < COLS; col++){
+                if (liveArray[row][col] == 1){
+                    liveCells++;
+                }
+            }
+        }
+        return liveCells;
+    }
     private void fillLive(){
         int index = 0;
         for (int row = 0; row < ROWS; row++){
@@ -32,6 +44,7 @@ public class SIGoLArray extends SIPingPongArray{
             }
         }
         randomizeViaFisherYatesKnuth();
+        swapLiveAndNext();
     }
 
 }

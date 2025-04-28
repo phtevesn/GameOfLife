@@ -18,18 +18,16 @@ public class Driver {
         int[][] goLArray = myGoLA.getArray(); //get the width and height of array when loaded in
         final int numRows = goLArray.length;
         final int numCols = goLArray[0].length;
-
-
-
         final int polyLength = 30, polyOffset = 10,
                 polyPadding = 5;
         final int winWidth = (polyLength + polyPadding) * numCols + 2 * polyOffset;
         final int winHeight = (polyLength + polyPadding) * numRows + 2 *
                 polyOffset;
-        final int winOrgX = 50, winOrgY = 80;
+        final int winOrgX = 50, winOrgY = 50;
         final SIWindowManager myWM = SIWindowManager.get(winWidth, winHeight,
                 winOrgX, winOrgY);
         final SIRenderer myRenderer = new SIRenderer(myWM);
+        myRenderer.setGoLArray(myGoLA);
         myRenderer.render(polyOffset, polyPadding, polyLength, numRows, numCols);
     } // public static void main(String[] args)
 } // public class Driver
