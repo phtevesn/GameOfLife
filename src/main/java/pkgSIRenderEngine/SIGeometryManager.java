@@ -42,8 +42,8 @@ public class SIGeometryManager {
                     int ymin = winWidthHeight[1] - OFFSET - SIZE - (PADDING * row) - (SIZE * row);
                     int[] directions = {xmin, ymin, xmin+SIZE, ymin, xmin+SIZE,
                             ymin+SIZE, xmin, ymin+SIZE};
-                    for (int index = 0; index < directions.length; index++){
-                        vertices[verticesIndex] = directions[index];
+                    for (int direction : directions) {
+                        vertices[verticesIndex] = direction;
                         verticesIndex++;
                     }
                 }
@@ -58,75 +58,54 @@ public class SIGeometryManager {
         return calculateVertices(totalVertices, liveArray);
     }
 
-
     protected float[] generateTileVertices(final int rowTiles, final int columnTiles){
         int myIndx = rowTiles * columnTiles * VPT * FPV;
-        int vCount = 0;
+        int verticesIndex = 0;
         float[] vertices = new float[myIndx];
         for (int row = 0; row < rowTiles; row++) {
             for (int column = 0; column < columnTiles; column++) {
                 int xmin = OFFSET + (PADDING * column) + (SIZE * column);
                 int ymin = winWidthHeight[1] - OFFSET - SIZE - (PADDING * row) - (SIZE * row);
-                vertices[vCount] = xmin;
-                vCount++;
-                vertices[vCount] = ymin;
-                vCount++;
-                vertices[vCount] = xmin + SIZE;
-                vCount++;
-                vertices[vCount] = ymin;
-                vCount++;
-                vertices[vCount] = xmin + SIZE;
-                vCount++;
-                vertices[vCount] = ymin + SIZE;
-                vCount++;
-                vertices[vCount] = xmin;
-                vCount++;
-                vertices[vCount] = ymin + SIZE;
-                vCount++;
+                int[] directions = {xmin, ymin, xmin+SIZE, ymin, xmin+SIZE,
+                        ymin+SIZE, xmin, ymin+SIZE};
+                for (int direction : directions) {
+                    vertices[verticesIndex] = direction;
+                    verticesIndex++;
+                }
             }
         }
         return vertices;
     }
 
+
     protected int[] generateTileIndices(final SIGoLArray myGolA){
         int numIndices = myGolA.liveCellCount * IPV;
         int[] indices = new int[numIndices];
-        int indicesIndex = 0;
         int tileNum = myGolA.liveCellCount;
-        for (int tileIndex = 0; tileIndex < tileNum; tileIndex++){
-            int start = tileIndex * VPT;
+        return mapIndices(tileNum, indices);
+    }
+
+    protected int[] generateTileIndices(final int rows, final int cols) {
+        int numIndices = IPV * rows * cols;
+        int[] indices = new int[numIndices];
+        int tileNum = rows*cols;
+        return mapIndices(tileNum, indices);
+    }
+
+    protected int[] mapIndices(int tileNum, int[] indices){
+        int indicesIndex = 0;
+        for (int tileIndex = 0; tileIndex < tileNum; tileIndex++) {
+            int start = tileIndex * VPT; //4
             int[] directions = {start, start+1, start+2, start, start+2, start+3};
-            for (int index = 0; index < directions.length; index++){
-                indices[indicesIndex] = directions[index];
+            for (int direction : directions) {
+                indices[indicesIndex] = direction;
                 indicesIndex++;
             }
         }
         return indices;
     }
 
-    protected int[] generateTileIndices(final int rows, final int cols) {
-        int numIndices = IPV * rows * cols;
-        int[] indices = new int[numIndices];
-        int indicesCount = 0;
-        int tileNum = rows*cols;
-        for (int tileNumCount = 0; tileNumCount < tileNum; tileNumCount++) {
-            //int startIndex = tileNumCount * IPV; //6
-            int startIV = tileNumCount * VPT; //4
-            indices[indicesCount] = startIV;
-            indicesCount++;
-            indices[indicesCount] = startIV + 1;
-            indicesCount++;
-            indices[indicesCount] = startIV + 2;
-            indicesCount++;
-            indices[indicesCount] = startIV;
-            indicesCount++;
-            indices[indicesCount] = startIV + 2;
-            indicesCount++;
-            indices[indicesCount] = startIV + 3;
-            indicesCount++;
-        }
-        return indices;
-    }
+
 
 
 
