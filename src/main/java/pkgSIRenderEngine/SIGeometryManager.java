@@ -27,7 +27,7 @@ public class SIGeometryManager {
     } //  protected SIGeometryManage()
 
     protected float[] generateTileVertices(final SIGoLArray myGolA){
-        int totalVertices = myGolA.liveCellCount * VPT * FPV;
+        int totalVertices = myGolA.getLiveCellCount() * VPT * FPV;
         int[][] liveArray = myGolA.getArray();
         float[] vertices = new float[totalVertices];
         int verticesIndex = 0;
@@ -66,9 +66,9 @@ public class SIGeometryManager {
     } // private int  mapVertices(int row, int col, float[] vertices, int verticesIndex)
 
     protected int[] generateTileIndices(final SIGoLArray myGolA){
-        int numIndices = myGolA.liveCellCount * IPV;
+        int numIndices = myGolA.getLiveCellCount() * IPV;
         int[] indices = new int[numIndices];
-        int tileNum = myGolA.liveCellCount;
+        int tileNum = myGolA.getLiveCellCount();
         return mapIndices(tileNum, indices);
     } //protected int[] generateTileIndices(final SIGoLArray myGolA)
 

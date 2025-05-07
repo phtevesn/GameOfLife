@@ -2,7 +2,7 @@ package pkgSIUtils;
 
 public class SIGoLArray extends SIPingPongArray{
     final private int DEFAULT_SIZE = 50;
-    public int liveCellCount;
+    private int liveCellCount;
 
     public SIGoLArray() {
         intializeVariables(DEFAULT_SIZE, DEFAULT_SIZE);
@@ -39,8 +39,12 @@ public class SIGoLArray extends SIPingPongArray{
         swapLiveAndNext();
         liveCellCount = countLiveCells();
     }
+    public int getLiveCellCount() {
+        liveCellCount = countLiveCells();
+        return liveCellCount;
+    }
 
-    public int countLiveCells(){
+    private int countLiveCells(){
         int liveCells = 0;
         for (int row = 0; row < ROWS; row++){
             for (int col = 0; col < COLS; col++){
