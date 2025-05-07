@@ -35,9 +35,6 @@ public class SIRenderer {
     private SIGeometryManager myGM;
     private SIGoLArray myGoLA;
 
-
-
-
     public SIRenderer(final SIWindowManager myWM) {
         this.myWM = myWM;
         intialize();

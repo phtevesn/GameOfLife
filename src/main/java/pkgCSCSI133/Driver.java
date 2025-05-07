@@ -11,15 +11,12 @@ public class Driver {
         final int DEFAULT_R0WS = 100, DEFAULT_COLS = 100;
         SIGoLArray myGoLA;
         String filename = "";
-        boolean hasInput;
 
         if (args.length >= 1){
             filename = args[0];
             myGoLA = new SIGoLArray(filename);
-            hasInput = true;
         } else {
             myGoLA = new SIGoLArray(DEFAULT_R0WS, DEFAULT_COLS);
-            hasInput = false;
         }
         int[][] goLArray = myGoLA.getArray(); //get the width and height of array when loaded in
         final int numRows = goLArray.length;
