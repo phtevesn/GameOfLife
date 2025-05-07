@@ -23,18 +23,12 @@ public class SIGoLArray extends SIPingPongArray{
             for (int col = 0; col < COLS; col++){
                 int sumNN = sumOfNN(row, col);
                 if (liveArray[row][col] == LIVE){
-                    if (sumNN == 2){
-                        nextArray[row][col] = LIVE;
-                    } else if (sumNN == 3) {
-                        nextArray[row][col] = LIVE;
-                    } else {
+                    if (sumNN < 2 || sumNN > 3){
                         nextArray[row][col] = DEAD;
                     }
                 } else {
                     if (sumNN == 3){
                         nextArray[row][col] = LIVE;
-                    } else {
-                        nextArray[row][col] = DEAD;
                     }
                 }
             }
@@ -42,6 +36,7 @@ public class SIGoLArray extends SIPingPongArray{
         swapLiveAndNext();
         liveCellCount = countLiveCells();
     }
+
     private int countLiveCells(){
         int liveCells = 0;
         for (int row = 0; row < ROWS; row++){
@@ -53,6 +48,7 @@ public class SIGoLArray extends SIPingPongArray{
         }
         return liveCells;
     }
+
     private void fillLive(){
         int index = 0;
         for (int row = 0; row < ROWS; row++){

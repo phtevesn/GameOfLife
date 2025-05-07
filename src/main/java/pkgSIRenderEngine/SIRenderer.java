@@ -37,6 +37,7 @@ public class SIRenderer {
 
 
 
+
     public SIRenderer(final SIWindowManager myWM) {
         this.myWM = myWM;
         intialize();
@@ -129,17 +130,13 @@ public class SIRenderer {
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             int vbo = glGenBuffers();
             int ibo = glGenBuffers();
+            float[] vertices;
+            int[] indices;
+
+            vertices = myGM.generateTileVertices(myGoLA);
+            indices = myGM.generateTileIndices(myGoLA);
 
 
-            float[] vertices = myGM.generateTileVertices(myGoLA);
-            int[] indices = myGM.generateTileIndices(myGoLA);
-
-
-/*
-            float[] vertices = myGM.generateTileVertices(NUM_ROWS, NUM_COLS);
-            int[] indices = myGM.generateTileIndices(NUM_ROWS, NUM_COLS);
-
- */
             glBindBuffer(GL_ARRAY_BUFFER, vbo);
             glBufferData(GL_ARRAY_BUFFER, (FloatBuffer) BufferUtils.
                     createFloatBuffer(vertices.length).
