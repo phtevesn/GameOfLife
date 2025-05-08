@@ -7,15 +7,14 @@ public class SIGeometryManager {
     private final int VPT = 4;
     private final int FPV = 2;
     private final int IPV = 6;
-
     final private int NUM_COLS, NUM_ROWS;
     final private int PADDING, OFFSET, SIZE;
     private SIPingPongArray myPPArray;
     final private int TOTAL_PRIMS;
     final private int[] winWidthHeight;
 
-    protected SIGeometryManager(int maxRows, int maxCols, int offset, int size,
-                                int padding, int[] WinWidthHeight) {
+    protected SIGeometryManager(final int maxRows, final int maxCols, final int offset,
+                                final int size, final int padding, final int[] WinWidthHeight) {
         NUM_COLS = maxCols;
         NUM_ROWS = maxRows;
         PADDING = padding;
@@ -53,7 +52,8 @@ public class SIGeometryManager {
         return vertices;
     } // protected float[] generateTileVertices(final int rowTiles, final int columnTiles)
 
-    private int  mapVertices(int row, int col, float[] vertices, int verticesIndex){
+    private int mapVertices(final int row, final int col, final float[] vertices,
+                            int verticesIndex){
         int xmin = OFFSET + (PADDING * col) + (SIZE * col);
         int ymin = winWidthHeight[1] - OFFSET - SIZE - (PADDING * row) - (SIZE * row);
         int[] directions = {xmin, ymin, xmin+SIZE, ymin, xmin+SIZE,
@@ -69,17 +69,19 @@ public class SIGeometryManager {
         int numIndices = myGolA.getLiveCellCount() * IPV;
         int[] indices = new int[numIndices];
         int tileNum = myGolA.getLiveCellCount();
-        return mapIndices(tileNum, indices);
+        mapIndices(tileNum, indices);
+        return indices;
     } //protected int[] generateTileIndices(final SIGoLArray myGolA)
 
     protected int[] generateTileIndices(final int rows, final int cols) {
         int numIndices = IPV * rows * cols;
         int[] indices = new int[numIndices];
         int tileNum = rows*cols;
-        return mapIndices(tileNum, indices);
+        mapIndices(tileNum, indices);
+        return indices;
     } //protected int[] generateTileIndices(final int rows, final int cols)
 
-    private int[] mapIndices(int tileNum, int[] indices){
+    private void mapIndices(final int tileNum, int[] indices){
         int indicesIndex = 0;
         for (int tileIndex = 0; tileIndex < tileNum; tileIndex++) {
             int start = tileIndex * VPT; //4
@@ -89,6 +91,5 @@ public class SIGeometryManager {
                 indicesIndex++;
             } // for (int direction : directions)
         }  // for (int tileIndex = 0; tileIndex < tileNum; tileIndex++
-        return indices;
-    } // private int[] mapIndices(int tileNum, int[] indices
-}
+    } // private void mapIndices(int tileNum, int[] indices
+}//public class SIGeometryManager

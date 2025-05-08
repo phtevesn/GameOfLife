@@ -28,9 +28,6 @@ public class SIRenderer {
     private int vpMatLocation;
     private int renderColorLocation;
     private int[] winWidthHeight;
-    private final int VPT = 4;
-    private final int FPV = 2;
-    private final int IPV = 6; //may have to create a spot file for this
     private int shader_program;
     private SIGeometryManager myGM;
     private SIGoLArray myGoLA;
@@ -38,12 +35,12 @@ public class SIRenderer {
     public SIRenderer(final SIWindowManager myWM) {
         this.myWM = myWM;
         intialize();
-    }
+    } //public SIRenderer(final SIWindowManager myWM
 
     public SIRenderer(final SIWindowManager myWM, final SIGoLArray golArray) {
         this(myWM);
         myGoLA = golArray;
-    }
+    } // public SIRenderer(final SIWindowManager myWM ...)
 
     private void intialize(){
         viewProjMatrix = new Matrix4f();
@@ -51,19 +48,19 @@ public class SIRenderer {
         vpMatLocation = 0;
         renderColorLocation = 0;
         winWidthHeight = myWM.getWindowSize();
-    }
+    } //  private void intialize()
 
     public void render(){
         myWM.updateContextToThis();
         renderLoop();
         myWM.destroyGlfwWindow();
-    }
+    } // render()
 
     public void render(final int offset, final int padding,
                       final int size, final int rows, final int cols) {
         setParameters(offset, padding, size, rows, cols);
         render();
-    }
+    } //  render(final int offset, final int padding ... )
 
     public void setParameters(final int offset, final int padding,
                               final int size, final int rows, final int cols){
@@ -73,22 +70,21 @@ public class SIRenderer {
         NUM_ROWS = rows;
         NUM_COLS = cols;
         myGM = new SIGeometryManager(NUM_ROWS, NUM_COLS, OFFSET, SIZE, PADDING, winWidthHeight);
-    }
+    } // public void setParameters(final int offset, final int padding...)
 
     public void setGoLArray(final SIGoLArray golArray){
         myGoLA = golArray;
-    }
+    } //  public void setGoLArray(final SIGoLArray golArray)
 
     private void renderLoop(){
         glfwPollEvents();
         initOpenGL();
         renderObjects();
-        /* Process window messages in the main thread */
         while (!myWM.isGlfwWindowClosed()) {
             glfwWaitEvents();
-        }
-    }
-    //just figure out how to set the width and height
+        } // while (!myWM.isGlfwWindowClosed())
+    } // private void renderLoop()
+
     private void initOpenGL() {
         GL.createCapabilities();
         glEnable(GL_DEPTH_TEST);
@@ -115,7 +111,8 @@ public class SIRenderer {
         glLinkProgram(shader_program);
         glUseProgram(shader_program);
         vpMatLocation = glGetUniformLocation(shader_program, "viewProjMatrix");
-    }
+    } // private void initOpenGL()
+
     private void renderObjects(){
         while (!myWM.isGlfwWindowClosed()) {
             try {
@@ -153,12 +150,7 @@ public class SIRenderer {
             glDrawElements(GL_TRIANGLES, VTD, GL_UNSIGNED_INT, 0L);
             myWM.swapBuffers();
             myGoLA.onTickUpdate();
-        }
-
-    }
-
-
-
-
-}
+        } // while (!myWM.isGlfwWindowClosed())
+    } // private void renderObjects()
+} // public class SIRenderer
 
